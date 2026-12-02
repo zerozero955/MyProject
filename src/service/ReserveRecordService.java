@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 
  */
 
-public class ReserveRecordService {
+public class ReserveRecordService implements ReserveQueryService {
     private static final DateTimeFormatter TIME_FMT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 

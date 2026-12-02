@@ -1,5 +1,6 @@
 package utils;
 
+import common.BusinessException;
 import entity.User;
 
 import java.io.*;
@@ -81,4 +82,20 @@ public class FileUtil {
             throw new RuntimeException("保存用户数据失败", e);
         }
     }
+
+    /** 按行写文件：供报表导出复用 */
+    public static void writeLines(String path, List<String> lines) {
+        ensureFile(path);
+        try (BufferedWriter bw = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(path), StandardCharsets.UTF_8))) {
+            for (String line : lines) {
+                bw.write(line);
+                bw.newLine();
+            }
+            bw.flush();
+        } catch (IOException e) {
+            throw new BusinessException("导出文件失败：" + path, e);
+        }
+    }
+
 }

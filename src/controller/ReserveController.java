@@ -7,8 +7,11 @@ import entity.ResourceStatDTO;
 import entity.User;
 import entity.UserStatDTO;
 import enums.ReserveStatus;
+import service.ReserveQueryService;
 import service.ReserveRecordService;
 import common.util.ObjectReflectUtil;
+import service.decorator.SafeDecorator;
+import service.decorator.TimingDecorator;
 
 import java.util.List;
 import java.util.Map;
@@ -19,6 +22,10 @@ import java.util.Map;
 public class ReserveController {
 
     private final ReserveRecordService reserveService = ReserveRecordService.getInstance();
+
+    /** 统计与查询走两层装饰：内层计时、外层兜底，业务类不知道被包了 */
+    private final ReserveQueryService queryService =
+            new SafeDecorator(new TimingDecorator(ReserveRecordService.getInstance()));
 
     public Result<ReserveRecord> submit(String resourceId, String startText, String endText,
                                         String remark, User student){
@@ -79,7 +86,7 @@ public class ReserveController {
     }
 
     public Result<List<ReserveRecord>> all(User admin) {
-        return reserveService.listAll(admin);
+        return queryService.listAll(admin);
     }
 
 
@@ -100,11 +107,11 @@ public class ReserveController {
     }
 
     public Result<List<ResourceStatDTO>> statByResource() {
-        return reserveService.statByResource();
+        return queryService.statByResource();
     }
 
     public Result<List<ResourceStatDTO>> topN(int n) {
-        return reserveService.topN(n);
+        return queryService.topN(n);
     }
 
     public Result<List<UserStatDTO>> statByUser() {

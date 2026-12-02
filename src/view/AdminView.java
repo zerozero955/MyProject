@@ -10,6 +10,8 @@ import entity.ResourceStatDTO;
 import entity.User;
 import entity.UserStatDTO;
 import enums.ReserveStatus;
+import view.printer.ReportPrinter;
+import view.printer.TxtReportAdapter;
 
 import java.util.Comparator;
 import java.util.List;
@@ -168,6 +170,14 @@ public class AdminView {
             return;
         }
         printStatTable(result.getData());
+
+        // 适配器：同一份数据，换个 ReportPrinter 就变成导出文件
+        System.out.print("导出为 TXT？(y/n)：");
+        if ("y".equalsIgnoreCase(sc.nextLine().trim())) {
+            ReportPrinter printer = new TxtReportAdapter("stat_report.txt");
+            printer.print(result.getData());
+        }
+
     }
 
     private void doTopN() {
