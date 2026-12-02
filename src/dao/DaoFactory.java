@@ -1,28 +1,38 @@
 package dao;
 
+import dao.db.DBResourceDao;
+import dao.db.DBUserDao;
+import dao.file.FileReserveRecordDao;
+import dao.file.FileResourceDao;
+import dao.file.FileUserDao;
+import utils.ConfigUtil;
+
 /**
- * DAO 简单工厂：统一生产数据访问对象
- * 现状：只生产文件版 DAO；任务19 会按 application.properties 的 storageType 切换文件/数据库实现
- * 约束：Service 不再出现 new UserDao()，一律通过本工厂取
+ * DAO 简单工厂：按 storageType 生产实现类
+ * file -> FileXxxDao；db -> DBXxxDao；其它 -> 降级 file
  */
 public class DaoFactory {
     private DaoFactory(){
     }
 
+    private static boolean isDb() {
+        return "db".equals(ConfigUtil.getStorageType());
+    }
+
     public static UserDao getUserDao(){
-        return UserDao.getInstance();
+        return isDb() ? DBUserDao.getInstance() : FileUserDao.getInstance();
     }
 
     public static ResourceDao getResourceDao(){
-        return ResourceDao.getInstance();
+        return isDb() ? DBResourceDao.getInstance() : FileResourceDao.getInstance();
     }
 
     public static ReserveRecordDao getReserveRecordDao(){
-        return ReserveRecordDao.getInstance();
+        return FileReserveRecordDao.getInstance();     // 预约表暂不做 DB 版（可选拓展）
     }
 
     public static OperationLogDao getOperationLogDao() {
-        return OperationLogDao.getInstance();
+        return OperationLogDao.getInstance();          // 日志仍走文件
     }
 
 }
