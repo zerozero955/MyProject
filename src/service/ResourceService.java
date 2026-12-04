@@ -65,18 +65,6 @@ public class ResourceService {
         return Result.success("共 " + list.size() + " 条可预约资源", list);
     }
 
-    public Result<List<CampusResource>> searchByName(String keyword) {
-        if (keyword == null || keyword.trim().isEmpty()) {
-            return Result.fail("查询关键词不能为空");
-        }
-        String kw = keyword.trim().toLowerCase();
-        List<CampusResource> list = resources.stream()
-                .filter(r -> r.getName() != null && r.getName().toLowerCase().contains(kw))
-                .sorted(Comparator.comparing(CampusResource::getId))
-                .collect(Collectors.toList());
-        return Result.success("共匹配到 " + list.size() + " 条资源", list);
-    }
-
     @OperationLog("修改校园资源")
     public Result<CampusResource> update(String id, String name, String location,
                                         String statusText, User operator) {

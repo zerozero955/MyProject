@@ -1,6 +1,5 @@
 package controller;
 
-import common.BusinessException;
 import common.LogAspect;
 import common.Result;
 import entity.CampusResource;
@@ -53,11 +52,6 @@ public class ResourceController {
     public Result<List<CampusResource>> queryAvailable() {
         return resourceService.queryAvailable();
     }
-
-    public Result<List<CampusResource>> searchByName(String keyword) {
-        return resourceService.searchByName(keyword);
-    }
-
 
     private boolean isEmpty(String s){
         return s == null || s.trim().isEmpty();

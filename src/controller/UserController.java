@@ -1,6 +1,5 @@
 package controller;
 
-import common.BusinessException;
 import common.LogAspect;
 import common.Result;
 import entity.User;

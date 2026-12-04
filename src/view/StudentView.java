@@ -1,6 +1,5 @@
 package view;
 
-
 import common.Result;
 import controller.ReserveController;
 import controller.ResourceController;

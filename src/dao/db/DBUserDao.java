@@ -68,11 +68,6 @@ public class DBUserDao implements UserDao {
     }
 
     @Override
-    public void append(User user, List<User> all) {
-        saveAll(all);
-    }
-
-    @Override
     public Optional<User> findByUsername(String username, List<User> all) {
         String sql = "SELECT username, password, role, register_time FROM `user` WHERE username=?";
         try (Connection conn = getConn();
