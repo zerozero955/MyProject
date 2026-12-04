@@ -15,7 +15,5 @@ public interface UserDao {
 
     void saveAll(List<User> users);
 
-    void append(User user, List<User> all);
-
     Optional<User> findByUsername(String username, List<User> all);
 }

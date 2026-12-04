@@ -328,10 +328,6 @@ public class ReserveRecordService implements ReserveQueryService {
         return Result.success("全局预约状态汇总", summary);
     }
 
-    /** 异步统计：把 Stream 聚合丢到线程池，控制台不用等 */
-    public Future<Result<List<ResourceStatDTO>>> statByResourceAsync(){
-        return ThreadPoolUtil.submit(this::statByResource);
-    }
 
     /* ==================== 工具方法 ==================== */
     private ReserveRecord require(String recordId) {

@@ -75,11 +75,6 @@ public class FileUserDao implements UserDao {
         }
     }
 
-    /** 追加单个用户（内部转成全量写，保持实现简单） */
-    public void append(User user, List<User> all) {
-        saveAll(all);
-    }
-
     /** 按用户名查（Optional 表达可能不存在） */
     public Optional<User> findByUsername(String username, List<User> all) {
         return all.stream().filter(u -> u.getUsername().equals(username)).findFirst();
