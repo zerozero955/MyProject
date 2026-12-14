@@ -4,6 +4,11 @@ package common;
 /**
  * 统一返回结果，只负责封装，不含业务逻辑与IO
  * @param <T>业务数据类型
+ *
+ * <p>所属层：公共层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class Result<T> {
 

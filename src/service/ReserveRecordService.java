@@ -22,10 +22,14 @@ import java.util.stream.Collectors;
  * 预约业务层：本阶段核心是状态机
  * 只允许 4 条合法流转：PENDING->PASS、PENDING->REJECT、PENDING->CANCEL、PASS->CANCEL
  * 其余全部被 assertTransfer 拦截并抛 IllegalStatusTransferException
-
+ *
+ * <p>所属层：业务逻辑层（Service）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 
-public class ReserveRecordService implements ReserveQueryService {
+public class ReserveRecordService implements ReserveQueryService, ReserveReferenceQuery {
     private static final DateTimeFormatter TIME_FMT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
@@ -95,14 +99,7 @@ public class ReserveRecordService implements ReserveQueryService {
             return Result.fail(e.getMessage());
         }
 
-        Optional<CampusResource> optRes = resourceService.findById(resourceId);
-        if (!optRes.isPresent()) {
-            return Result.fail("未找到 ID 为 " + resourceId + " 的资源");
-        }
-        CampusResource resource = optRes.get();
-        if (ResourceStatus.AVAILABLE != resource.getStatus()) {
-            return Result.fail("该资源当前状态为【" + resource.getStatus().getDesc() + "】，不可预约");
-        }
+        // 资源存在性 / 占用 / 停用已由 assertResourceBookable 校验，这里不再重复判断
         if (start == null || end == null) {
             return Result.fail("时间格式错误，正确格式如 2025-06-01 09:00");
         }
@@ -123,7 +120,7 @@ public class ReserveRecordService implements ReserveQueryService {
     }
 
     /** 冲突校验：同资源存在 PASS 且时间重叠 */
-    public boolean hasConflict(String resourceId, LocalDateTime start, LocalDateTime end) {
+    private boolean hasConflict(String resourceId, LocalDateTime start, LocalDateTime end) {
         return records.stream()
                 .filter(r -> r.getResourceId().equals(resourceId))
                 .filter(r -> ReserveStatus.PASS == r.getStatus())
@@ -142,7 +139,10 @@ public class ReserveRecordService implements ReserveQueryService {
     /** 取消：只允许 PENDING / PASS，且必须断言状态机 */
     @OperationLog("取消预约")
     public synchronized Result<ReserveRecord> cancel(String recordId, User student) {
-         Optional<ReserveRecord> opt = findById(recordId);
+        if (student == null) {
+            return Result.fail("未登录，无法取消预约");
+        }
+        Optional<ReserveRecord> opt = findById(recordId);
             if (!opt.isPresent()) {
             return Result.fail("未找到编号为 " + recordId + " 的预约记录");
         }
@@ -172,7 +172,7 @@ public class ReserveRecordService implements ReserveQueryService {
 
     /* ==================== 管理员端 ==================== */
     /** 待审核列表：先到先审 */
-    public Result<List<ReserveRecord>> listPending(User admin) {
+    public synchronized Result<List<ReserveRecord>> listPending(User admin) {
         if (!isAdmin(admin)) {
             return Result.fail("仅管理员可查看待审核预约");
         }
@@ -255,6 +255,12 @@ public class ReserveRecordService implements ReserveQueryService {
     }
 
     /* ==================== 统计报表（全部使用 Stream 收集器） ==================== */
+
+    /** 任务17：异步统计——把 Stream 聚合提交线程池，控制台不用等 */
+    public Future<Result<List<ResourceStatDTO>>> statByResourceAsync() {
+        return ThreadPoolUtil.submit(this::statByResource);
+    }
+
     /** 统计1：按资源分组，聚合各种状态的数量与通过率 */
     public Result<List<ResourceStatDTO>> statByResource() {
         Map<String, List<ReserveRecord>> grouped = records.stream()

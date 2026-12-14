@@ -13,6 +13,11 @@ import java.util.Optional;
 /**
  * 数据库版用户 DAO（JDBC 实现，加分项）
  * 为了少写辅助类，连接直接在这里取，没有抽 JdbcUtil
+ *
+ * <p>所属层：数据访问层（数据库实现）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class DBUserDao implements UserDao {
 

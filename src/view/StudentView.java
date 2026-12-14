@@ -11,15 +11,22 @@ import java.util.Scanner;
 
 /**
  * 学生视图：4 项菜单，只负责收集输入与展示 Result
+ *
+ * <p>所属层：视图层（View）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class StudentView {
-    private final Scanner sc =new Scanner(System.in);
+    /** Scanner 由 MainView 传进来，避免两个 Scanner 抢同一个 System.in */
+    private final Scanner sc;
     private final User operator;
     private final ResourceController resourceController = new ResourceController();
     private final ReserveController reserveController = new ReserveController();
 
-    public StudentView(User operator){
+    public StudentView(User operator, Scanner sc){
         this.operator = operator;
+        this.sc = sc;
     }
 
     public void start() {

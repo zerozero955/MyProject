@@ -6,7 +6,12 @@ import java.time.LocalDateTime;
 
 /**
  * 预约记录实体：只承载数据；状态流转规则在 ReserveRecordService 的状态机里
- * */
+ *
+ * <p>所属层：实体层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
+ */
 
 public class ReserveRecord {
 

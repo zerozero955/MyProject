@@ -10,6 +10,11 @@ import java.util.Scanner;
 /**
  * 主视图：登录 / 注册菜单
  * 约束：只读输入、只打结果、只调 Controller；不写业务判断、不碰 Service 与 DAO
+ *
+ * <p>所属层：视图层（View）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class MainView {
     private final Scanner sc = new Scanner(System.in);
@@ -55,9 +60,9 @@ public class MainView {
         }
         User user = result.getData();
         if ("admin".equals(user.getRole())) {
-            new AdminView(user).start();
+            new AdminView(user, sc).start();
         } else {
-            new StudentView(user).start();
+            new StudentView(user, sc).start();
         }
     }
 

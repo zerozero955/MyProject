@@ -15,6 +15,11 @@ import java.util.List;
 
 /**
  * 数据库版资源 DAO（JDBC 实现，加分项）
+ *
+ * <p>所属层：数据访问层（数据库实现）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class DBResourceDao implements ResourceDao {
 

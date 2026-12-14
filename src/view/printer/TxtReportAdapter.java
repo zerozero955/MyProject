@@ -9,6 +9,11 @@ import java.util.List;
 /**
  * 适配器：把 FileUtil.writeLines（写字符串行）适配成 ReportPrinter（打印 DTO 列表）
  * 被适配者：FileUtil；目标接口：ReportPrinter
+ *
+ * <p>所属层：视图层（报表输出）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class TxtReportAdapter implements ReportPrinter {
 

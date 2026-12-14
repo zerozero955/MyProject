@@ -14,6 +14,11 @@ import java.util.List;
  * 文件持久化工具类：自动创建、读取、写回
  * 设计原则：迪米特法则——业务代码不直接接触 IO 流，只调用本类
  * 约束：私有构造，禁止实例化；所有方法 public static
+ *
+ * <p>所属层：工具层（Utils）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class FileUtil {
 

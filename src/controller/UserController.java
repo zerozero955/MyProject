@@ -11,6 +11,11 @@ import java.util.List;
 /**
  * 用户控制器：写操作统一交给 LogAspect.invoke()，读操作直接调 Service
  * 约束：不写业务规则、不碰 DAO、不打印任何内容
+ *
+ * <p>所属层：控制层（Controller）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class UserController {
     private final UserService userService = UserService.getInstance();

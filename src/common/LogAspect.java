@@ -13,6 +13,11 @@ import java.time.LocalDateTime;
  * 简易日志切面（纯 JDK 反射，禁止引入 Spring / AspectJ）
  * 职责：拦截被 @OperationLog 标注的方法，记录操作人、入参、结果、异常
  * 约束：不修改业务方法的返回值；日志写失败不影响业务
+ *
+ * <p>所属层：公共层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class LogAspect {
     /**
@@ -59,7 +64,7 @@ public class LogAspect {
         log.setOperateTime(LocalDateTime.now());
         log.setMethodFullName(method.getDeclaringClass().getSimpleName() + "." + method.getName());
         log.setOperationDesc(annotation.value());
-        log.setParams(serializeArgs(args));;
+        log.setParams(serializeArgs(maskArgs(method.getName(), args)));;
         log.setResultInfo(result.isSuccess()
                 ? "成功：" + result.getMsg() + "，数据："
                         + ObjectReflectUtil.objectToString(result.getData())
@@ -69,6 +74,19 @@ public class LogAspect {
         OperationLogDao.getInstance().append(log);
         return result;
 
+    }
+
+    /** 登录/注册的第二个参数是密码，日志里打码，避免明文落盘 */
+    private static Object[] maskArgs(String methodName, Object[] args) {
+        if (args == null || args.length < 2) {
+            return args;
+        }
+        if ("login".equals(methodName) || "register".equals(methodName)) {
+            Object[] copy = args.clone();
+            copy[1] = "***";
+            return copy;
+        }
+        return args;
     }
 
     /** 入参序列化：每个参数都走反射工具，输出形如 User{username=zs, role=student} */

@@ -1,10 +1,10 @@
 package view;
 
 import common.Result;
+import controller.LogController;
 import controller.ReserveController;
 import controller.ResourceController;
 import controller.UserController;
-import dao.OperationLogDao;
 import entity.OperationLogRecord;
 import entity.ResourceStatDTO;
 import entity.User;
@@ -20,18 +20,26 @@ import java.util.Scanner;
 import java.util.stream.Collectors;
 
 /**
- * 管理员视图：9 项菜单，只负责收集输入与展示 Result
+ * 管理员视图：16 项菜单，只负责收集输入与展示 Result
+ *
+ * <p>所属层：视图层（View）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class AdminView {
 
-    private final Scanner sc = new Scanner(System.in);
+    /** Scanner 由 MainView 传进来：全程序只包一次 System.in，避免两个 Scanner 抢输入 */
+    private final Scanner sc;
     private final User operator;
     private final UserController userController = new UserController();
     private final ResourceController resourceController = new ResourceController();
+    private final LogController logController = new LogController();
     private final ReserveController reserveController = new ReserveController();
 
-    public AdminView(User operator){
+    public AdminView(User operator, Scanner sc){
         this.operator = operator;
+        this.sc = sc;
     }
 
     public void start() {
@@ -63,6 +71,7 @@ public class AdminView {
         System.out.println("13. 全局预约状态汇总");
         System.out.println("14. 查看全部操作日志");
         System.out.println("15. 按用户名筛选操作日志");
+        System.out.println("16. 按名称搜索资源");
         System.out.println("0. 退出登录");
         System.out.print("请输入选项：");
     }
@@ -84,6 +93,7 @@ public class AdminView {
             case "13": doStatusSummary(); break;
             case "14": doAllLogs();     break;
             case "15": doLogsByUser();  break;
+            case "16": doSearch();      break;
             default:  System.out.println("输入有误，请重新选择！");
         }
     }
@@ -157,6 +167,13 @@ public class AdminView {
         printResult(reserveController.query(resourceId, applicant, status, operator));
     }
 
+    /** 任务8：资源名称模糊查询，之前只有 Service 方法没有菜单入口 */
+    private void doSearch() {
+        System.out.print("请输入资源名称关键词：");
+        String keyword = sc.nextLine().trim();
+        printResult(resourceController.searchByName(keyword));
+    }
+
     private void doListUsers() {
         printResult(userController.queryAll(operator));
     }
@@ -164,7 +181,8 @@ public class AdminView {
     /* ==================== 统计报表（视图只负责展示） ==================== */
 
     private void doStat() {
-        Result<List<ResourceStatDTO>> result = reserveController.statByResource();
+        // 任务17：走异步统计（Service 把聚合提交线程池，Controller 取回结果）
+        Result<List<ResourceStatDTO>> result = reserveController.statByResourceAsync();
         if (!result.isSuccess()) {
             System.out.println("[失败] " + result.getMsg());
             return;
@@ -242,29 +260,14 @@ public class AdminView {
 
     /* ==================== 操作日志查询（学生菜单不开放） ==================== */
     private void doAllLogs() {
-        List<OperationLogRecord> logs = OperationLogDao.getInstance().findAll();
-        if (logs.isEmpty()) {
-            System.out.println("（暂无操作日志）");
-            return;
-        }
-        // 按操作时间倒序：Stream 排序
-        logs.stream()
-                .sorted(Comparator.comparing(OperationLogRecord::getOperateTime).reversed())
-                .forEach(System.out::println);
+        // 任务13：View 不再直接碰 Dao，改由 LogController 转发
+        printResult(logController.queryAll(operator));
     }
 
     private void doLogsByUser() {
         System.out.print("请输入用户名：");
         String username = sc.nextLine().trim();
-        List<OperationLogRecord> logs = OperationLogDao.getInstance().findAll().stream()
-                .filter(l -> username.equals(l.getUsername()))
-                .sorted(Comparator.comparing(OperationLogRecord::getOperateTime).reversed())
-                .collect(Collectors.toList());
-        if (logs.isEmpty()) {
-            System.out.println("（该用户暂无操作日志）");
-            return;
-        }
-        logs.forEach(System.out::println);
+        printResult(logController.queryByUser(username, operator));
     }
 
     private void printResult(Result<?> result) {

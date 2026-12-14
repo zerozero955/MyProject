@@ -3,7 +3,13 @@ package entity;
 import enums.ResourceStatus;
 
 /**
- * 校园资源实体：只承载数据，不写业务逻辑*/
+ * 校园资源实体：只承载数据，不写业务逻辑
+ *
+ * <p>所属层：实体层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
+ */
 public class CampusResource {
 
     private String id;                //资源统一编号

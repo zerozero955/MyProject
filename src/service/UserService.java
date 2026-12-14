@@ -11,7 +11,13 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * 用户业务层：承接校验与Result组装；依赖UserDao，不依赖UI*/
+ * 用户业务层：承接校验与Result组装；依赖UserDao，不依赖UI
+ *
+ * <p>所属层：业务逻辑层（Service）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
+ */
 public class UserService {
     /** 饿汉单例：保证全局只有一个用户服务实例 */
     private static final UserService INSTANCE = new UserService();

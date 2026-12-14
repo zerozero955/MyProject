@@ -13,6 +13,11 @@ import java.util.List;
 
 /**
  * 资源数据访问层：只负责 resource.txt 的读写
+ *
+ * <p>所属层：数据访问层（文件实现）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class FileResourceDao implements ResourceDao {
 

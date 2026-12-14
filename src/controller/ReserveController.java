@@ -18,6 +18,11 @@ import java.util.Map;
 
 /**
  * 预约控制器：提交 / 通过 / 驳回 / 取消走切面；查询与统计直接调 Service
+ *
+ * <p>所属层：控制层（Controller）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class ReserveController {
 
@@ -104,6 +109,15 @@ public class ReserveController {
         }
         return reserveService.query(resourceId == null ? "" : resourceId.trim(),
                 applicant == null ? "" : applicant.trim(), status, admin);
+    }
+
+    /** 异步统计：把 Stream 聚合提交线程池，取回结果再返回（任务17 要求） */
+    public Result<List<ResourceStatDTO>> statByResourceAsync() {
+        try {
+            return reserveService.statByResourceAsync().get();
+        } catch (Exception e) {
+            return Result.fail("统计失败，请稍后再试");
+        }
     }
 
     public Result<List<ResourceStatDTO>> statByResource() {

@@ -16,6 +16,11 @@ import java.util.Optional;
 
 /**
  *用户数据访问层：只负责user.txt的读写，不做业务校验
+ *
+ * <p>所属层：数据访问层（文件实现）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class FileUserDao implements UserDao {
 

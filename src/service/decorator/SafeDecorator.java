@@ -10,6 +10,11 @@ import java.util.List;
 
 /**
  * 装饰器2：统一异常兜底，控制器不用再写 try-catch
+ *
+ * <p>所属层：业务增强层（装饰器）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class SafeDecorator implements ReserveQueryService {
 

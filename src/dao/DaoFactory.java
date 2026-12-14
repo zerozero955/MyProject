@@ -10,6 +10,11 @@ import utils.ConfigUtil;
 /**
  * DAO 简单工厂：按 storageType 生产实现类
  * file -> FileXxxDao；db -> DBXxxDao；其它 -> 降级 file
+ *
+ * <p>所属层：数据访问层（Dao）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class DaoFactory {
     private DaoFactory(){

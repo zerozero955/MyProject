@@ -8,6 +8,11 @@ import java.lang.reflect.Modifier;
  * 通用反射工具：对象转字符串 / 属性拷贝 / 全字段判空
  * 设计：私有构造禁止实例化；所有方法静态；反射失败一律安全降级
  * 约束：不引 BeanUtils、Jackson 等第三方包，纯 JDK
+ *
+ * <p>所属层：公共工具层。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class ObjectReflectUtil {
 
@@ -30,7 +35,13 @@ public class ObjectReflectUtil {
                 if (!first) {
                     sb.append(",");
                 }
-                sb.append(fieldName(m.getName())).append("=").append(value);
+                String name = fieldName(m.getName());
+                // 密码不入日志：字段名含 password 时输出 ***
+                if (name.toLowerCase().contains("password")) {
+                    sb.append(name).append("=***");
+                } else {
+                    sb.append(name).append("=").append(value);
+                }
                 first = false;
             } catch (Exception e){
                 // 单个 getter 抛出异常时跳过，不影响整体字符串

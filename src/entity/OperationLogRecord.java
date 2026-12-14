@@ -4,6 +4,11 @@ import java.time.LocalDateTime;
 
 /**
  * 操作日志实体：一条日志 = 一次被注解方法的执行记录
+ *
+ * <p>所属层：实体层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 
 public class OperationLogRecord {

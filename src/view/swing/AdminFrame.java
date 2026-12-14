@@ -15,6 +15,11 @@ import java.awt.*;
 /**
  * 管理员窗口：左边按钮、右边文本区展示结果
  * 所有数据都来自 Controller 返回的 Result，界面不做任何筛选与判断
+ *
+ * <p>所属层：视图层（Swing 拓展）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class AdminFrame extends JFrame{
 

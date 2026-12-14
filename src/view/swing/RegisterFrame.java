@@ -9,6 +9,11 @@ import java.awt.*;
 
 /**
  * 注册窗口：同样的"收集 -> Controller -> 弹窗"三段式
+ *
+ * <p>所属层：视图层（Swing 拓展）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class RegisterFrame extends JFrame{
 

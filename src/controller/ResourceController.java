@@ -11,6 +11,11 @@ import java.util.List;
 
 /**
  * 资源控制器：只做参数透传与异常转换，权限与校验全部在 ResourceService
+ *
+ * <p>所属层：控制层（Controller）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class ResourceController {
 
@@ -35,10 +40,7 @@ public class ResourceController {
         if (isEmpty(id)) {
             return Result.fail("资源 ID 不能为空");
         }
-        // 跨模块校验：有已通过的预约禁删（任务19 会下沉到 Service 组合）
-        if (reserveService.isReferencedByReserve(id.trim())) {
-            return Result.fail("该资源存在已通过的预约记录，禁止删除");
-        }
+        // 禁止删除的规则已下沉到 ResourceService，控制器只负责转发
         return (Result<Void>) LogAspect.invoke(resourceService, "delete",
                 new Class<?>[]{String.class, User.class},
                 new Object[]{id.trim(), operator}, operator.getUsername());
@@ -47,6 +49,14 @@ public class ResourceController {
 
     public Result<List<CampusResource>> queryAll(User operator){
         return resourceService.queryAll(operator);
+    }
+
+    /** 任务8：按名称模糊查询资源（控制层只转发） */
+    public Result<List<CampusResource>> searchByName(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return Result.fail("查询关键词不能为空");
+        }
+        return resourceService.searchByName(keyword.trim());
     }
 
     public Result<List<CampusResource>> queryAvailable() {

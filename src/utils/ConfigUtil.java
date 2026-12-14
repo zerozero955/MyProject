@@ -6,6 +6,11 @@ import java.util.Properties;
 /**
  * 配置工具：读 application.properties 的 storageType
  * 容错：文件缺失 / 键缺失 / 值非法 一律降级为 file
+ *
+ * <p>所属层：工具层（Utils）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class ConfigUtil {
 

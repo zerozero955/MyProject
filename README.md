@@ -32,3 +32,9 @@ src/
 ├─ controller/
 ├─ view/  view/printer/  view/swing/
 └─ utils/
+
+## 七、代码规范
+- 包结构：`entity / enums / common(annotation,util) / exception / dao(file,db) / service(decorator) / controller / view(printer,swing) / utils`，依赖方向固定为 view → controller → service → dao。
+- 命名：类名大驼峰、方法名小驼峰动词开头、常量全大写；接口以能力命名（`ReserveQueryService`、`ReserveReferenceQuery`），实现类以层为前缀（`FileUserDao`、`DBUserDao`）。
+- 注释：每个类头部有 Javadoc，写明「职责 / 所属层 / @author / @version」；关键业务分支有行内注释；业务异常只输出中文提示，不打印堆栈。
+- 资源管理：所有文件流用 try-with-resources；内存集合在 Service 层加锁；线程池线程为守护线程，退出时由关闭钩子排空任务。

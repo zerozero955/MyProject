@@ -1,5 +1,14 @@
 package entity;
 
+/**
+ * 资源预约统计结果 DTO。
+ * <p>职责：承载按资源聚合的申请数、通过数、驳回数、取消数与通过率，只用于展示与导出，不持久化、不含业务逻辑。</p>
+ *
+ * <p>所属层：实体层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
+ */
 public class ResourceStatDTO {
 
     private String resourceId;

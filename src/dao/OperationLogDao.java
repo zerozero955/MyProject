@@ -13,6 +13,11 @@ import java.util.List;
 /**
  * 日志数据访问层：内存集合 + operation_log.txt 持久化
  * 与其它 DAO 不同点：日志是"只追加"，所以 append 用追加模式写文件
+ *
+ * <p>所属层：数据访问层（Dao）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 
 public class OperationLogDao {
@@ -49,7 +54,7 @@ public class OperationLogDao {
                 bw.newLine();
                 bw.flush();
             } catch (IOException e) {
-                System.out.println("[提示] 操作日志写入失败");
+                // 写日志失败不能影响业务；任务13 要求 Dao 内不出现打印，这里静默降级
             }
         }
     }
@@ -81,7 +86,7 @@ public class OperationLogDao {
                         a[3], a[4], a[5], a[6], a[7]));
             }
         } catch (IOException e) {
-            System.out.println("[提示] 历史日志读取失败，按空日志处理");
+            // 历史日志读不出来就按空日志处理；任务13 要求 Dao 内不出现打印
         }
         return list;
     }

@@ -1,5 +1,14 @@
 package entity;
 
+/**
+ * 用户预约统计结果 DTO。
+ * <p>职责：承载按申请人聚合的提交数、通过数与驳回数，只用于报表展示。</p>
+ *
+ * <p>所属层：实体层（Model）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
+ */
 public class UserStatDTO {
     private String username;
     private long totalApplyCount;

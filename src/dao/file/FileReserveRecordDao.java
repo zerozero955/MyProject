@@ -15,6 +15,11 @@ import java.util.List;
 /**
  * 预约数据访问层：reserve.txt 读写（任务11 起为 10 列）
  * recordId,resourceId,applicant,applyTime,start,end,status,remark,rejectReason,auditTime
+ *
+ * <p>所属层：数据访问层（文件实现）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 
 public class FileReserveRecordDao implements ReserveRecordDao {

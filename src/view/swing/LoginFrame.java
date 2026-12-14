@@ -10,6 +10,11 @@ import java.awt.*;
 /**
  * 登录窗口：只收集参数 -> 调 UserController -> 用弹窗展示 Result
  * 红线：不 import service / dao，界面里没有任何业务规则
+ *
+ * <p>所属层：视图层（Swing 拓展）。</p>
+ *
+ * @author 软件构造综合实践
+ * @version 1.0
  */
 public class LoginFrame extends JFrame{
 
