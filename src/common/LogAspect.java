@@ -27,8 +27,9 @@ public class LogAspect {
      * @param args       实参
      * @param username   当前登录用户
      */
-    public static Result<?> invoke(Object target, String methodName, Class<?>[] paramTypes,
-                                   Object[] args, String username) {
+    @SuppressWarnings("unchecked")
+    public static <T> Result<T> invoke(Object target, String methodName, Class<?>[] paramTypes,
+                                       Object[] args, String username) {
         Method method;
         try {
             method = target.getClass().getMethod(methodName, paramTypes);
@@ -37,11 +38,11 @@ public class LogAspect {
         }
 
         OperationLog annotation = method.getAnnotation(OperationLog.class);
-        Result<?> result;
+        Result<T> result;
         String exceptionMsg = "";
 
         try {
-            result = (Result<?>) method.invoke(target, args);
+            result = (Result<T>) method.invoke(target, args);
         } catch (InvocationTargetException e) {
             Throwable cause = e.getTargetException();
             String msg = cause.getMessage();
@@ -64,7 +65,7 @@ public class LogAspect {
         log.setOperateTime(LocalDateTime.now());
         log.setMethodFullName(method.getDeclaringClass().getSimpleName() + "." + method.getName());
         log.setOperationDesc(annotation.value());
-        log.setParams(serializeArgs(maskArgs(method.getName(), args)));;
+        log.setParams(serializeArgs(maskArgs(method.getName(), args)));
         log.setResultInfo(result.isSuccess()
                 ? "成功：" + result.getMsg() + "，数据："
                         + ObjectReflectUtil.objectToString(result.getData())

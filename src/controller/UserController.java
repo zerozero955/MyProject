@@ -24,7 +24,7 @@ public class UserController {
         if (isEmpty(username) || isEmpty(password)) {
             return Result.fail("账号和密码不能为空");
         }
-        return (Result<User>) LogAspect.invoke(userService, "login",
+        return LogAspect.invoke(userService, "login",
                 new Class<?>[]{String.class, String.class},
                 new Object[]{username.trim(), password.trim()}, username.trim());
 
@@ -37,7 +37,7 @@ public class UserController {
         if (password == null || password.length() < 6) {
             return Result.fail("密码长度不能少于 6 位");
         }
-        return (Result<User>) LogAspect.invoke(userService, "register",
+        return LogAspect.invoke(userService, "register",
                 new Class<?>[]{String.class, String.class},
                 new Object[]{username.trim(), password}, username.trim());
 

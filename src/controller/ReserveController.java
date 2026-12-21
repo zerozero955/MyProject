@@ -42,7 +42,7 @@ public class ReserveController {
         if (ObjectReflectUtil.isAllFieldNull(apply)) {
             return Result.fail("预约参数不能为空");
         }
-        return (Result<ReserveRecord>) LogAspect.invoke(reserveService, "submit",
+        return LogAspect.invoke(reserveService, "submit",
                 new Class<?>[]{String.class, java.time.LocalDateTime.class,
                         java.time.LocalDateTime.class, String.class, User.class},
                 new Object[]{resourceId.trim(), reserveService.parseTime(startText),
@@ -54,7 +54,7 @@ public class ReserveController {
         if (isEmpty(recordId)) {
             return Result.fail("预约编号不能为空");
         }
-        return (Result<ReserveRecord>) LogAspect.invoke(reserveService, "cancel",
+        return LogAspect.invoke(reserveService, "cancel",
                 new Class<?>[]{String.class, User.class},
                 new Object[]{recordId.trim(), student}, student.getUsername());
 
@@ -64,7 +64,7 @@ public class ReserveController {
         if (isEmpty(recordId)) {
             return Result.fail("预约编号不能为空");
         }
-        return (Result<ReserveRecord>) LogAspect.invoke(reserveService, "auditPass",
+        return LogAspect.invoke(reserveService, "auditPass",
                 new Class<?>[]{String.class, User.class},
                 new Object[]{recordId.trim(), admin}, admin.getUsername());
     }
@@ -76,7 +76,7 @@ public class ReserveController {
         if (isEmpty(reason)) {
             return Result.fail("驳回原因不能为空");
         }
-        return (Result<ReserveRecord>) LogAspect.invoke(reserveService, "auditReject",
+        return LogAspect.invoke(reserveService, "auditReject",
                 new Class<?>[]{String.class, String.class, User.class},
                 new Object[]{recordId.trim(), reason.trim(), admin}, admin.getUsername());
     }

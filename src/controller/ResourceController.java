@@ -24,14 +24,14 @@ public class ResourceController {
 
     public Result<CampusResource> add(String name, String type, String location,
                                       String desc, User operator) {
-        return (Result<CampusResource>) LogAspect.invoke(resourceService, "add",
+        return LogAspect.invoke(resourceService, "add",
                 new Class<?>[]{String.class, String.class, String.class, String.class, User.class},
                 new Object[]{name, type, location, desc, operator}, operator.getUsername());
     }
 
     public Result<CampusResource> update(String id, String name, String location,
                                          String status, User operator) {
-        return (Result<CampusResource>) LogAspect.invoke(resourceService, "update",
+        return LogAspect.invoke(resourceService, "update",
                 new Class<?>[]{String.class, String.class, String.class, String.class, User.class},
                 new Object[]{id, name, location, status, operator}, operator.getUsername());
     }
@@ -41,7 +41,7 @@ public class ResourceController {
             return Result.fail("资源 ID 不能为空");
         }
         // 禁止删除的规则已下沉到 ResourceService，控制器只负责转发
-        return (Result<Void>) LogAspect.invoke(resourceService, "delete",
+        return LogAspect.invoke(resourceService, "delete",
                 new Class<?>[]{String.class, User.class},
                 new Object[]{id.trim(), operator}, operator.getUsername());
     }
